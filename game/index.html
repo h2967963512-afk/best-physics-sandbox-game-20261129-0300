@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1626; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  #toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 8px 10px; background: #12283f; color: #eaf3ff; flex: none;
+  }
+  #toolbar .brand { font-weight: 800; font-size: 17px; color: #ffd76a; margin-right: 6px; white-space: nowrap; }
+  #toolbar .sep { width: 1px; height: 24px; background: rgba(255,255,255,0.25); margin: 0 4px; }
+  #toolbar .group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #9db8d2; }
+  button {
+    font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.25); background: #1d3a58; color: #eaf3ff;
+    cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: #2a4d70; }
+  button.active { background: #ffd76a; color: #1a2a3a; border-color: #ffd76a; font-weight: 700; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.primary { background: #2e7d4f; border-color: #2e7d4f; font-weight: 700; }
+  button.primary:hover { background: #37915c; }
+  .slider { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #cfe6ff; white-space: nowrap; }
+  .slider input[type="range"] { width: 90px; accent-color: #ffd76a; }
+  .slider output { min-width: 38px; text-align: right; color: #ffd76a; font-variant-numeric: tabular-nums; }
+  #stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #0a1626; }
+  #game { max-width: 100%; max-height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar" role="toolbar" aria-label="Tumbleworks tools">
+    <span class="brand">🔧 Tumbleworks</span>
+    <span class="group-label">Build</span>
+    <button data-tool="ball" class="active" title="Spawn a bouncy ball (1)">⚽ Ball</button>
+    <button data-tool="crate" title="Spawn a wooden crate (2)">📦 Crate</button>
+    <button data-tool="plank" title="Drag to place a plank, sized by the drag (3)">🪵 Plank</button>
+    <button data-tool="wheel" title="Spawn a rubber wheel (4)">🛞 Wheel</button>
+    <button data-tool="spring" title="Connect two bodies with a spring (5)">🌀 Spring</button>
+    <button data-tool="rope" title="Connect two bodies with a rope (6)">🪢 Rope</button>
+    <button data-tool="grab" title="Grab and drag bodies (9)">✋ Grab</button>
+    <button data-tool="erase" title="Remove a body (7)">🧽 Erase</button>
+    <button data-tool="boom" title="Explode at the click point (8)">💥 Boom</button>
+    <span class="sep"></span>
+    <span class="group-label">Challenge</span>
+    <button data-challenge="bridge" title="Bridge the gap and hold the weight">🌉 Bridge</button>
+    <button data-challenge="tower" title="Stack six crates, survive the shake">🗼 Tower</button>
+    <button data-challenge="launch" title="Build a track from the shelf to the basket">🎲 Roll Home</button>
+    <button id="testBtn" class="primary" disabled title="Run the challenge test">🧪 Test</button>
+    <button id="freeBtn" title="Back to free play">🆓 Free play</button>
+    <span class="sep"></span>
+    <button id="pauseBtn" title="Pause / resume (Space)">⏸ Pause</button>
+    <button id="restartBtn" title="Clear and restart (R)">↺ Restart</button>
+    <button id="clearBtn" title="Remove all built parts">🧹 Clear</button>
+    <button id="gridBtn" title="Snap placement to a grid (G)">▦ Grid</button>
+    <button id="muteBtn" title="Mute / unmute (M)">🔊 Sound</button>
+    <span class="sep"></span>
+    <label class="slider">Gravity <input id="gravitySlider" type="range" min="0" max="2200" step="20" value="980"> <output id="gravityValue">980</output></label>
+    <label class="slider">Wind <input id="windSlider" type="range" min="-260" max="260" step="10" value="0"> <output id="windValue">0</output></label>
+  </div>
+  <div id="stage">
+    <canvas id="game" aria-label="Tumbleworks physics sandbox: build structures from balls, crates, planks, wheels, springs and ropes, then test them"></canvas>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
